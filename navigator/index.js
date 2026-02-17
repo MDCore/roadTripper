@@ -436,7 +436,7 @@ async function run() {
     }
   }
 
-  log.info.log('✓ Navigation complete!');
+  log.info('✓ Navigation complete!');
   // end logstream
 }
 
