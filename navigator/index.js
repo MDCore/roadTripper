@@ -44,17 +44,17 @@ function saveState(index, currentPos) {
     fs.mkdirSync(PROJECT_DIR, { recursive: true });
   }
   const logState = JSON.stringify({
-    lastStep: index,
-    lastPano: currentPos.pano,
-    lastLat: currentPos.lat,
-    lastLng: currentPos.lng
+    step: index,
+    pano: currentPos.pano,
+    lat: currentPos.lat,
+    lng: currentPos.lng
   });
   log.info(`Saving state ${logState}`);
   fs.writeFileSync(STATE_FILE, JSON.stringify({
-    lastStep: index,
-    lastPano: currentPos.pano,
-    lastLat: currentPos.lat,
-    lastLng: currentPos.lng
+    step: index,
+    pano: currentPos.pano,
+    lat: currentPos.lat,
+    lng: currentPos.lng
   }, null, 2));
 }
 
@@ -157,8 +157,8 @@ async function run() {
   if (process.env.NAVIGATOR_START_INDEX) {
     startStep = parseInt(process.env.NAVIGATOR_START_INDEX, 10);
     log.info(`Manual override: starting at index ${startStep}`);
-  } else if (state && state.lastStep !== undefined) {
-    startStep = state.lastStep;
+  } else if (state && state.step !== undefined) {
+    startStep = state.step;
     log.info(`Resuming from last saved index: starting at ${startStep}`);
   }
 
@@ -209,12 +209,12 @@ async function run() {
   let startPoint = route[startStep - 1];
   let lastPano = null;
 
-  if (state && state.lastStep === startStep) {
+  if (state && state.step === startStep) {
     log.info(`Using precise state from last run for point ${startStep}`);
-    if (state.lastLat && state.lastLng) {
-      startPoint = { lat: state.lastLat, lng: state.lastLng };
+    if (state.lat && state.lng) {
+      startPoint = { lat: state.lat, lng: state.lng };
     }
-    lastPano = state.lastPano;
+    lastPano = state.pano;
   }
 
   const nextPoint = route[startStep];
